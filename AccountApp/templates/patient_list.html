@@ -1,0 +1,35 @@
+
+
+<h1>Liste des Patients</h1>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Nom d'utilisateur</th>
+            <th>Numéro CIN</th>
+            <th>Téléphone</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for d in patients %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ d.id }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.cin_number }}</td>
+            <td>{{ d.phone }}</td>
+          
+            <td>
+                <a href="{% url 'ListRendezVousByPatient' d.id %}">Détails</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6">Aucun docteur trouvé.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
