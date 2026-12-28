@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from rest_framework import viewsets as ViewSet
 
 from AccountApp.forms import InscriptionForm
-from AccountApp.serializers import SpecialitySerializer
+from AccountApp.serializers import PatientSerializer, SpecialitySerializer
 from AppointementApp.forms import AppointementForm
 from .models import Doctor, Patient, Specialty
 from AppointementApp.models import Appointement
@@ -71,6 +71,12 @@ class PatientCreationView(CreateView):
     form_class = InscriptionForm
     template_name = 'patient_form.html'
     success_url = reverse_lazy('login')  
+
+
+    
 class SpecialityViewSet(ViewSet.ModelViewSet):
     queryset = Specialty.objects.all()
     serializer_class = SpecialitySerializer
+class PatientViewSet(ViewSet.ModelViewSet):
+    queryset = Patient.objects.all()
+    serializer_class = PatientSerializer

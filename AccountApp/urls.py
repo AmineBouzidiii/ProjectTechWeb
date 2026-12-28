@@ -1,5 +1,5 @@
 from django.urls import include, path
-from .views import ListDoctorView, ListPatient, MesRdv, PatientCreationView, UpdateRDV, doctor_detail, DeleteAppointementView, SpecialityViewSet
+from .views import ListDoctorView, ListPatient, MesRdv, PatientCreationView, UpdateRDV, doctor_detail, DeleteAppointementView, PatientViewSet, SpecialityViewSet
 from .views import home
 from django.contrib.auth.views import LoginView, LogoutView
 from rest_framework import routers
@@ -8,6 +8,7 @@ from rest_framework import routers
 
 router = routers.DefaultRouter()
 router.register(r'specialities', SpecialityViewSet, basename='speciality')
+router.register(r'patients', PatientViewSet, basename='patient')
 
 
 

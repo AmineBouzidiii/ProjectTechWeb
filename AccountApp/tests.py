@@ -1,3 +1,5 @@
+from datetime import date
+
 from django.test import TestCase
 from django.urls import reverse
 
@@ -42,5 +44,20 @@ class SpecialityApiTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json(), [])
+
+
+class PatientApiTests(TestCase):
+    def test_patients_api_returns_patients(self):
+        Patient.objects.create(
+            username='patient-api',
+            national_id='87654321',
+            phone='12345678',
+            birth_date=date(2000, 1, 1),
+        )
+
+        response = self.client.get(reverse('patient-list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()[0]['national_id'], '87654321')
 
 # Create your tests here.
