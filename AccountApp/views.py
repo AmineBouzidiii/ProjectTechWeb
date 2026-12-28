@@ -1,7 +1,10 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from django.views.generic import ListView, UpdateView, DeleteView
+from django.views.generic import ListView, UpdateView, DeleteView, CreateView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
 
+from AccountApp.forms import InscriptionForm
 from AppointementApp.forms import AppointementForm
 from .models import Doctor, Patient
 from AppointementApp.models import Appointement
@@ -16,6 +19,7 @@ def ListDoctor(request):
     list=Doctor.objects.all()
     return render(request,'doctor_list.html',{'doctors':list})
 '''
+@login_required
 def doctor_detail(request, doctor_id):
     try:
      doctor = Doctor.objects.get(id=doctor_id)
@@ -23,15 +27,15 @@ def doctor_detail(request, doctor_id):
     except Doctor.DoesNotExist:
         raise Http404("Doctor not found")
     return render(request, 'doctor_detail.html', {'doc': doctor, 'liste': liss})
-class ListDoctorView(ListView):
+class ListDoctorView(LoginRequiredMixin, ListView):
     model = Doctor
     template_name = 'doctor_list.html'
     context_object_name = 'doctors'
-class ListPatient(ListView):
+class ListPatient(LoginRequiredMixin, ListView):
     model = Patient
     template_name = 'patient_list.html'
     context_object_name = 'patients'
-class MesRdv(ListView):
+class MesRdv(LoginRequiredMixin, ListView):
     context_object_name = 'listRDV'
     template_name = 'ListRendezVousByPatient.html'
     def get_queryset(self):
@@ -42,7 +46,7 @@ class MesRdv(ListView):
         context['patient'] = self.patient
         return context
 
-class UpdateRDV(UpdateView):
+class UpdateRDV(LoginRequiredMixin, UpdateView):
     model = Appointement
     form_class = AppointementForm
     #fields = ['appointement_date','status']
@@ -52,7 +56,7 @@ class UpdateRDV(UpdateView):
             'ListRendezVousByPatient',
             kwargs={'user_id': self.object.patient_id},
         )
-class DeleteAppointementView(DeleteView):
+class DeleteAppointementView(LoginRequiredMixin, DeleteView):
     model = Appointement
     template_name = 'delete_appointement.html'
     def get_success_url(self):
@@ -60,3 +64,8 @@ class DeleteAppointementView(DeleteView):
             'ListRendezVousByPatient',
             kwargs={'user_id': self.object.patient_id},
         )
+class PatientCreationView(CreateView):
+    model = Patient
+    form_class = InscriptionForm
+    template_name = 'patient_form.html'
+    success_url = reverse_lazy('login')  

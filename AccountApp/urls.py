@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import ListDoctorView, ListPatient, MesRdv, UpdateRDV, doctor_detail, DeleteAppointementView
+from .views import ListDoctorView, ListPatient, MesRdv, PatientCreationView, UpdateRDV, doctor_detail, DeleteAppointementView
 from .views import home
 from django.contrib.auth.views import LoginView, LogoutView
 urlpatterns = [
@@ -12,5 +12,6 @@ urlpatterns = [
     path('patients/<int:pk>/delete/', DeleteAppointementView.as_view(), name='delete_appointement'),
     path('login/', LoginView.as_view(template_name='login_form.html'), name='login'),
     path('logout/', LogoutView.as_view(template_name='logout_form.html'), name='logout'),
+    path('register/', PatientCreationView.as_view(), name='register'),  
 
 ]
