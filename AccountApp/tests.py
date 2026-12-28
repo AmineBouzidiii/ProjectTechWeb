@@ -1,4 +1,5 @@
 from django.test import TestCase
+from django.urls import reverse
 
 from AccountApp.forms import InscriptionForm
 from AccountApp.models import Patient
@@ -33,5 +34,13 @@ class InscriptionFormTests(TestCase):
 
         self.assertIsInstance(patient, Patient)
         self.assertTrue(patient.check_password('A-strong-password-2026'))
+
+
+class SpecialityApiTests(TestCase):
+    def test_specialities_api_list_route_is_available(self):
+        response = self.client.get(reverse('speciality-list'))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), [])
 
 # Create your tests here.

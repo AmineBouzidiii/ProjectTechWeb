@@ -1,7 +1,16 @@
-from django.urls import path
-from .views import ListDoctorView, ListPatient, MesRdv, PatientCreationView, UpdateRDV, doctor_detail, DeleteAppointementView
+from django.urls import include, path
+from .views import ListDoctorView, ListPatient, MesRdv, PatientCreationView, UpdateRDV, doctor_detail, DeleteAppointementView, SpecialityViewSet
 from .views import home
 from django.contrib.auth.views import LoginView, LogoutView
+from rest_framework import routers
+
+
+
+router = routers.DefaultRouter()
+router.register(r'specialities', SpecialityViewSet, basename='speciality')
+
+
+
 urlpatterns = [
     path('home/<str:name>/', home, name='home'),
     path('doctors/', ListDoctorView.as_view(), name='doctor_list'),
@@ -13,5 +22,7 @@ urlpatterns = [
     path('login/', LoginView.as_view(template_name='login_form.html'), name='login'),
     path('logout/', LogoutView.as_view(template_name='logout_form.html'), name='logout'),
     path('register/', PatientCreationView.as_view(), name='register'),  
+    path('api/', include(router.urls)),
+
 
 ]

@@ -3,10 +3,12 @@ from django.http import HttpResponse
 from django.views.generic import ListView, UpdateView, DeleteView, CreateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.decorators import login_required
+from rest_framework import viewsets as ViewSet
 
 from AccountApp.forms import InscriptionForm
+from AccountApp.serializers import SpecialitySerializer
 from AppointementApp.forms import AppointementForm
-from .models import Doctor, Patient
+from .models import Doctor, Patient, Specialty
 from AppointementApp.models import Appointement
 from django.http import Http404
 from django.shortcuts import get_object_or_404
@@ -69,3 +71,6 @@ class PatientCreationView(CreateView):
     form_class = InscriptionForm
     template_name = 'patient_form.html'
     success_url = reverse_lazy('login')  
+class SpecialityViewSet(ViewSet.ModelViewSet):
+    queryset = Specialty.objects.all()
+    serializer_class = SpecialitySerializer
